@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* ───────────────────────────── The Gaffer's Board design language
+   A coach's chalkboard: deep pitch green, chalk strokes, taped paper cards,
+   marker annotations. Everything sketched, nothing corporate.            */
+
+:root {
+  --board: #0e2a1b;
+  --board-deep: #0a2014;
+  --chalk: #f0ead8;
+  --chalk-dim: #c4bda6;
+  --volt: #d9ff3f;
+  --tape: #f6e7b2;
+  --alert: #ff6b57;
+  --sky: #7fd4ff;
+}
+
+body {
+  background:
+    radial-gradient(1200px 700px at 70% -10%, #16402a 0%, transparent 60%),
+    radial-gradient(900px 600px at 0% 100%, #123322 0%, transparent 55%),
+    var(--board);
+  color: var(--chalk);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+/* faint chalk-dust grain over the whole board */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+}
+
+.font-chalk { font-family: "Caveat", cursive; }
+.font-splash { font-family: "Splash", cursive; }
+
+/* taped paper card */
+.tape-card { position: relative; background: #14301f; }
+.tape-card::after {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 74px;
+  height: 18px;
+  transform: translateX(-50%) rotate(-2deg);
+  background: color-mix(in srgb, var(--tape) 88%, transparent);
+  opacity: 0.85;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+/* chalk dashed divider */
+.chalk-rule {
+  border: none;
+  border-top: 2px dashed color-mix(in srgb, var(--chalk) 35%, transparent);
+}
+
+@keyframes dash-march { to { stroke-dashoffset: -24; } }
+.march { animation: dash-march 1.2s linear infinite; }
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: translateY(8px) rotate(-1deg) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); }
+}
+.pop-in { animation: pop-in 0.35s cubic-bezier(0.22, 1.2, 0.36, 1) both; }
+
+@keyframes chalk-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.chalk-pulse { animation: chalk-pulse 1.4s ease-in-out infinite; }
+
+@keyframes flash-row {
+  0% { background: color-mix(in srgb, var(--volt) 30%, transparent); }
+  100% { background: transparent; }
+}
+.flash-row { animation: flash-row 1.6s ease-out both; }
+
+@keyframes whistle-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+.whistle-shake { animation: whistle-shake 0.5s ease-in-out 2; }
+
+/* scrollbars that match the board */
+*::-webkit-scrollbar { width: 8px; height: 8px; }
+*::-webkit-scrollbar-thumb { background: #2c5238; border-radius: 8px; }
+*::-webkit-scrollbar-track { background: transparent; }
